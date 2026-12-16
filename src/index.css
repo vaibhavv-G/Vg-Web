@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #090909;
+  --color-deep-purple: #32105F;
+  --color-electric-purple: #8B2FE8;
+  --color-lavender: #C69BFF;
+  --color-light-violet: #E9D5FF;
+  --color-electric-blue: #315BFF;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes heroReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes floatSlowAlt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 9px, 0);
+  }
+}
+
+@keyframes whatsappGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 18px rgba(139, 47, 232, 0.55), 0 8px 24px rgba(9, 9, 9, 0.65);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(198, 155, 255, 0.85), 0 10px 30px rgba(49, 91, 255, 0.55);
+  }
+}
+
+@keyframes heroShowcaseScroll {
+  0%, 8% {
+    transform: translate3d(0, 0, 0);
+  }
+  48%, 58% {
+    transform: translate3d(0, var(--hero-scroll-end, -580px), 0);
+  }
+  92%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-reveal {
+  animation: heroReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-gradient-drift {
+  animation: gradientShift 14s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-slow-alt {
+  animation: floatSlowAlt 6.2s ease-in-out infinite;
+}
+
+.animate-whatsapp-glow {
+  animation: whatsappGlowPulse 2.8s ease-in-out infinite;
+}
+
+.animate-hero-showcase {
+  animation: heroShowcaseScroll 24s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+  will-change: transform;
+}
+
+.animate-hero-showcase-paused {
+  animation-play-state: paused;
+}
+
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+  opacity: 0;
+}
+
+.accordion-content[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-reveal,
+  .animate-gradient-drift,
+  .animate-float-slow,
+  .animate-float-slow-alt,
+  .animate-whatsapp-glow,
+  .animate-hero-showcase {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .accordion-content {
+    transition: none;
+  }
+}
