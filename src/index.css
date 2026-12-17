@@ -1,74 +1,92 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Anton", Impact, system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-obsidian: #090909;
-  --color-deep-purple: #32105F;
-  --color-electric-purple: #8B2FE8;
-  --color-lavender: #C69BFF;
-  --color-light-violet: #E9D5FF;
-  --color-electric-blue: #315BFF;
+  --color-background: #fbfaee;
+  --color-surface: #fbfaee;
+  --color-surface-lowest: #ffffff;
+  --color-surface-low: #f5f4e8;
+  --color-surface-container: #efeee3;
+  --color-surface-high: #e9e9dd;
+  --color-surface-variant: #e4e3d7;
+  --color-on-background: #1b1c15;
+  --color-on-surface-variant: #444933;
+  --color-outline: #747a60;
+  --color-primary-container: #ccff00;
+  --color-primary-fixed: #c3f400;
+  --color-secondary: #d43f00;
+  --color-cobalt: #0047ff;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
+    background-color: #fbfaee;
+    color: #1b1c15;
   }
+}
 
-  h1, h2, h3, h4 {
-    font-family: var(--font-display);
-  }
+.font-display-anton {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+}
+
+.bg-grid-pattern {
+  background-color: #fbfaee;
+  background-image:
+    linear-gradient(90deg, #e4e3d7 1px, transparent 1px),
+    linear-gradient(#e4e3d7 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-dots-pattern {
+  background-image: radial-gradient(#1b1c15 1.25px, transparent 1.25px);
+  background-size: 8px 8px;
+}
+
+.neo-shadow {
+  box-shadow: 6px 6px 0 0 #1b1c15;
+}
+
+.neo-shadow-lg {
+  box-shadow: 8px 8px 0 0 #000000;
+}
+
+.neo-shadow-sm {
+  box-shadow: 4px 4px 0 0 #1b1c15;
+}
+
+.neo-btn {
+  transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neo-btn:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 0 #1b1c15;
+}
+
+.neo-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 0 #1b1c15;
 }
 
 @keyframes heroReveal {
   0% {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(14px);
   }
   100% {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes gradientShift {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(18px, -14px, 0) scale(1.06);
-  }
-}
-
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -10px, 0);
-  }
-}
-
-@keyframes floatSlowAlt {
-  0%, 100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, 9px, 0);
-  }
-}
-
-@keyframes whatsappGlowPulse {
-  0%, 100% {
-    box-shadow: 0 0 18px rgba(139, 47, 232, 0.55), 0 8px 24px rgba(9, 9, 9, 0.65);
-  }
-  50% {
-    box-shadow: 0 0 30px rgba(198, 155, 255, 0.85), 0 10px 30px rgba(49, 91, 255, 0.55);
   }
 }
 
@@ -85,23 +103,7 @@
 }
 
 .animate-hero-reveal {
-  animation: heroReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.animate-gradient-drift {
-  animation: gradientShift 14s ease-in-out infinite;
-}
-
-.animate-float-slow {
-  animation: floatSlow 5.5s ease-in-out infinite;
-}
-
-.animate-float-slow-alt {
-  animation: floatSlowAlt 6.2s ease-in-out infinite;
-}
-
-.animate-whatsapp-glow {
-  animation: whatsappGlowPulse 2.8s ease-in-out infinite;
+  animation: heroReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-hero-showcase {
@@ -116,7 +118,7 @@
 .accordion-content {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+  transition: grid-template-rows 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
   opacity: 0;
 }
 
@@ -135,15 +137,12 @@
   }
 
   .animate-hero-reveal,
-  .animate-gradient-drift,
-  .animate-float-slow,
-  .animate-float-slow-alt,
-  .animate-whatsapp-glow,
   .animate-hero-showcase {
     animation: none !important;
     transform: none !important;
   }
 
+  .neo-btn,
   .accordion-content {
     transition: none;
   }

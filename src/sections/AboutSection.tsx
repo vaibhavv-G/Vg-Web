@@ -1,50 +1,81 @@
 import React from 'react';
-import {ABOUT_PILLARS} from '../data/agencyData';
+import {ABOUT_PILLARS, AboutPillar} from '../data/agencyData';
 import {Reveal} from '../components/Reveal';
+
+function getPillarClasses(tone: AboutPillar['tone']): string {
+  switch (tone) {
+    case 'lime':
+      return 'bg-[#ccff00] text-[#1b1c15]';
+    case 'cobalt':
+      return 'bg-[#0047ff] text-white';
+    case 'cream':
+      return 'bg-[#f5f4e8] text-[#1b1c15]';
+    default:
+      return 'bg-[#ffffff] text-[#1b1c15]';
+  }
+}
 
 export const AboutSection: React.FC = () => {
   return (
     <section
       id="about"
-      className="border-t border-white/10 bg-[#090909] py-20 sm:py-24"
+      className="border-t-4 border-[#1b1c15] bg-[#fbfaee] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          <Reveal className="lg:col-span-5">
-            <p className="text-sm font-semibold text-[#C69BFF]">About VG WebStudio</p>
-            <h2 className="text-balance mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              Your Business. Our Digital Growth.
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#E9D5FF]/80">
-              VG WebStudio is an Indian website design and development agency dedicated to giving
-              local businesses, hospitality brands, coaching institutes, and startups a modern,
-              credible presence online.
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-[#E9D5FF]/75">
-              We focus on clean design, smartphone speed, and direct WhatsApp customer enquiries—so
-              your website works as a genuine business asset.
-            </p>
-          </Reveal>
-
-          <div className="lg:col-span-7">
-            <div className="divide-y divide-white/10 rounded-2xl border border-[#8B2FE8]/35 bg-[#120822]/90 px-6 sm:px-8">
-              {ABOUT_PILLARS.map((pillar, idx) => (
-                <Reveal key={pillar.number} delayMs={idx * 80}>
-                  <div className="flex items-start gap-5 py-6">
-                    <span className="font-[family-name:var(--font-mono)] text-sm font-bold text-[#C69BFF] tabular-nums">
-                      {pillar.number}
-                    </span>
-                    <div>
-                      <h3 className="text-lg font-bold text-white">{pillar.title}</h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#E9D5FF]/75">
-                        {pillar.description}
-                      </p>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
+        <Reveal>
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-[#1b1c15] pb-5">
+            <div>
+              <p className="font-mono-label text-xs font-bold tracking-wider text-[#0047ff] uppercase">
+                About VG WebStudio · Your Business. Our Digital Growth.
+              </p>
+              <h2 className="font-display-anton text-balance mt-1 text-3xl text-[#1b1c15] uppercase sm:text-4xl">
+                Built For Real Business Enquiries.
+              </h2>
             </div>
+            <span className="border-2 border-[#1b1c15] bg-[#ccff00] px-3 py-1 font-mono-label text-[11px] font-bold text-[#1b1c15] uppercase shadow-[3px_3px_0_0_#1b1c15]">
+              4 Core Pillars
+            </span>
           </div>
+        </Reveal>
+
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {ABOUT_PILLARS.map((pillar, idx) => {
+            const isCobalt = pillar.tone === 'cobalt';
+            return (
+              <Reveal key={pillar.number} delayMs={idx * 75} className="flex">
+                <div
+                  className={`flex w-full flex-col justify-between border-4 border-[#1b1c15] p-5 neo-shadow-lg transition-transform duration-200 ${getPillarClasses(
+                    pillar.tone
+                  )} ${pillar.tiltClass}`}
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="font-display-anton text-5xl leading-none tabular-nums">
+                        {pillar.number}
+                      </span>
+                      <span
+                        className={`font-mono-label text-[10px] font-bold tracking-wider uppercase ${
+                          isCobalt ? 'text-[#ccff00]' : 'text-[#444933]'
+                        }`}
+                      >
+                        {pillar.label}
+                      </span>
+                    </div>
+                    <h3 className="mt-5 text-lg font-extrabold tracking-tight uppercase">
+                      {pillar.title}
+                    </h3>
+                    <p
+                      className={`mt-2 text-sm leading-relaxed ${
+                        isCobalt ? 'text-white/90' : 'text-[#444933]'
+                      }`}
+                    >
+                      {pillar.description}
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

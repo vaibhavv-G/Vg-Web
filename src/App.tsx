@@ -10,7 +10,6 @@ import {Footer} from './components/Footer';
 import {FloatingWhatsApp} from './components/FloatingWhatsApp';
 import {HeroSection} from './sections/HeroSection';
 import {AboutSection} from './sections/AboutSection';
-import {ServicesSection} from './sections/ServicesSection';
 import {PortfolioSection} from './sections/PortfolioSection';
 import {PricingSection} from './sections/PricingSection';
 import {FaqSection} from './sections/FaqSection';
@@ -19,7 +18,6 @@ import {ContactSection} from './sections/ContactSection';
 const SECTION_IDS: SectionId[] = [
   'home',
   'about',
-  'services',
   'portfolio',
   'pricing',
   'faq',
@@ -75,10 +73,10 @@ export default function App() {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#090909] text-white">
+    <div className="flex min-h-screen flex-col bg-[#fbfaee] text-[#1b1c15]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[#8B2FE8] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:border-2 focus:border-[#1b1c15] focus:bg-[#ccff00] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#1b1c15]"
       >
         Skip to main content
       </a>
@@ -88,7 +86,6 @@ export default function App() {
       <main id="main-content" className="flex-1">
         <HeroSection />
         <AboutSection />
-        <ServicesSection />
         <PortfolioSection />
         <PricingSection onSelectPackageForContact={handleSelectPackageForContact} />
         <FaqSection />

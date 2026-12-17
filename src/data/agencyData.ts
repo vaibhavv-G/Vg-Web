@@ -3,7 +3,6 @@ import {AGENCY_IMAGES} from '../assets/images';
 export type SectionId =
   | 'home'
   | 'about'
-  | 'services'
   | 'portfolio'
   | 'pricing'
   | 'faq'
@@ -29,39 +28,55 @@ export function buildEmailUrl(subject: string, body: string): string {
 
 export interface AboutPillar {
   number: string;
+  label: string;
   title: string;
   description: string;
+  tone: 'lime' | 'white' | 'cobalt' | 'cream';
+  tiltClass: string;
 }
 
 export const ABOUT_PILLARS: AboutPillar[] = [
   {
     number: '01',
-    title: 'Built for Indian Local & Growth Businesses',
+    label: 'LOCAL FOCUS',
+    title: 'Built for Indian Businesses',
     description:
-      'From neighborhood shops, restaurants, and salons to coaching institutes, clinics, and startups—every layout is crafted around real customer enquiries.',
+      'Designed specifically for shops, restaurants, salons, gyms, coaching institutes, clinics, and startups.',
+    tone: 'lime',
+    tiltClass: '-rotate-1 hover:rotate-0',
   },
   {
     number: '02',
-    title: 'Mobile-First Speed & Clean Structure',
+    label: 'MOBILE FIRST',
+    title: 'Fast Smartphone Speed',
     description:
-      'Designed first for the smartphones your customers browse on, with fast loading pages, clear service sections, and readable typography.',
+      'Thumb-friendly layouts, crisp typography, and quick loading across everyday Android and iOS devices.',
+    tone: 'white',
+    tiltClass: 'rotate-1 hover:rotate-0',
   },
   {
     number: '03',
-    title: 'Direct WhatsApp, Call & Email Conversion',
+    label: 'CONVERSION',
+    title: '1-Tap WhatsApp Leads',
     description:
-      'Visitors can reach your business in one tap via WhatsApp, direct phone call, or structured enquiry forms—without unnecessary friction.',
+      'Visitors reach you instantly via WhatsApp, direct phone call, or structured enquiry forms.',
+    tone: 'cobalt',
+    tiltClass: '-rotate-1 hover:rotate-0',
   },
   {
     number: '04',
-    title: 'Upfront & Honest Charge Clarity',
+    label: 'TRANSPARENCY',
+    title: 'Clear Upfront Pricing',
     description:
-      'Every website package, optional add-on, and third-party expense like domain or paid hosting is explained clearly before work begins.',
+      'Every package scope and separate domain, hosting, or custom fee is clarified before work starts.',
+    tone: 'cream',
+    tiltClass: 'rotate-1 hover:rotate-0',
   },
 ];
 
 export interface ServiceItem {
   id: string;
+  step: string;
   title: string;
   description: string;
   iconName:
@@ -78,6 +93,7 @@ export interface ServiceItem {
 export const SERVICES: ServiceItem[] = [
   {
     id: 'business-websites',
+    step: '01',
     title: 'Business Website Design',
     description:
       'Complete multi-section websites tailored for local shops, clinics, offices, and regional service providers.',
@@ -85,13 +101,15 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'landing-pages',
+    step: '02',
     title: 'High-Converting Landing Pages',
     description:
-      'Focused single-page websites engineered to capture enquiries from Google Search, Instagram, and WhatsApp campaigns.',
+      'Focused single-page websites engineered to capture enquiries from Google Search, Instagram, and WhatsApp.',
     iconName: 'layout',
   },
   {
     id: 'restaurant-salon',
+    step: '03',
     title: 'Restaurant & Salon Websites',
     description:
       'Digital menus, service catalogs, gallery showcases, and direct table or appointment booking via WhatsApp.',
@@ -99,37 +117,42 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'portfolio-startup',
+    step: '04',
     title: 'Startup & Portfolio Websites',
     description:
-      'Credible online identity for founders, freelancers, consultants, real estate advisors, and coaching institutes.',
+      'Credible online identity for founders, freelancers, consultants, real estate advisors, and coaching centers.',
     iconName: 'briefcase',
   },
   {
     id: 'redesign',
-    title: 'Website Redesign & Modernization',
+    step: '05',
+    title: 'Website Redesign & Upgrade',
     description:
-      'Upgrade outdated or slow websites into clean, futuristic, mobile-ready storefronts that build customer trust.',
+      'Transform outdated or slow websites into sharp, readable, mobile-ready storefronts that build instant trust.',
     iconName: 'refresh',
   },
   {
     id: 'mobile-optimization',
-    title: 'Mobile-Friendly UI Optimization',
+    step: '06',
+    title: 'Mobile-Friendly UI Polish',
     description:
-      'Thumb-friendly layouts, legible fonts, and fast rendering across budget Android devices and desktop screens.',
+      'Clean responsive grids, zero overflow, legible contrast, and fast rendering across mobile and desktop.',
     iconName: 'smartphone',
   },
   {
     id: 'whatsapp-integration',
+    step: '07',
     title: 'WhatsApp & Lead Integration',
     description:
-      'Smart enquiry forms, floating WhatsApp chat triggers, Google Maps links, and instant click-to-call actions.',
+      'Smart enquiry forms, floating WhatsApp chat buttons, Google Maps links, and instant click-to-call triggers.',
     iconName: 'message',
   },
   {
     id: 'basic-seo',
+    step: '08',
     title: 'Basic On-Page SEO Setup',
     description:
-      'Clean semantic HTML headings, meta titles, descriptions, and structured tags so search engines understand your business.',
+      'Clean semantic HTML headings, meta titles, descriptions, and structured tags for search visibility.',
     iconName: 'search',
   },
 ];
@@ -138,8 +161,10 @@ export interface PricingPlan {
   id: string;
   name: string;
   numericPrice: number;
+  tag: string;
   subtitle: string;
   popular?: boolean;
+  tone: 'white' | 'cream' | 'lime' | 'cobalt';
   features: string[];
   whatsappMessage: string;
   packageOptionLabel: string;
@@ -150,7 +175,9 @@ export const PRICING_PLANS: PricingPlan[] = [
     id: 'basic',
     name: 'BASIC',
     numericPrice: 999,
-    subtitle: 'Essential single-page online presence for local businesses & freelancers.',
+    tag: 'STARTER',
+    subtitle: 'Essential 1-page website to get your business online fast.',
+    tone: 'white',
     features: [
       '1-Page Responsive Website',
       'Hero, About & Services Layout',
@@ -165,7 +192,9 @@ export const PRICING_PLANS: PricingPlan[] = [
     id: 'starter',
     name: 'STARTER',
     numericPrice: 1499,
-    subtitle: 'Ideal for shops, salons, and cafes needing structured multi-section clarity.',
+    tag: 'MULTI-SECTION',
+    subtitle: 'Ideal for shops, salons, and cafes needing clear service showcases.',
+    tone: 'cream',
     features: [
       'Up to 3 Website Sections / Pages',
       'Custom Brand Color Styling',
@@ -180,14 +209,16 @@ export const PRICING_PLANS: PricingPlan[] = [
     id: 'professional',
     name: 'PROFESSIONAL',
     numericPrice: 2499,
-    subtitle: 'Our recommended growth website with interactive showcase and enquiry conversion.',
+    tag: 'POPULAR',
+    subtitle: 'Our top choice for growing brands wanting full sections & high conversions.',
     popular: true,
+    tone: 'lime',
     features: [
       'Up to 5 Pages / Full Flowing Layout',
       'Interactive Demo / Gallery Sections',
       'Structured WhatsApp Lead Form',
       'Basic Speed & On-Page SEO Setup',
-      'Google Maps & Social Links Integration',
+      'Google Maps & Social Links Setup',
     ],
     whatsappMessage:
       'Hello VG WebStudio! I am interested in the PROFESSIONAL (₹2,499) website package.',
@@ -197,7 +228,9 @@ export const PRICING_PLANS: PricingPlan[] = [
     id: 'premium',
     name: 'PREMIUM',
     numericPrice: 3499,
-    subtitle: 'Complete agency-grade 7-section build with rich motion and custom business flow.',
+    tag: 'FULL SUITE',
+    subtitle: 'Complete 7-section custom agency build with motion & launch handover.',
+    tone: 'cobalt',
     features: [
       'Up to 7 Custom Pages / Sections',
       'Animated Interactive Showcase & FAQ',
@@ -210,6 +243,59 @@ export const PRICING_PLANS: PricingPlan[] = [
   },
 ];
 
+export interface ComparisonRow {
+  feature: string;
+  basic: string;
+  starter: string;
+  professional: string;
+  premium: string;
+}
+
+export const COMPARISON_ROWS: ComparisonRow[] = [
+  {
+    feature: 'Pages / Sections',
+    basic: '1 Page',
+    starter: 'Up to 3 Pages',
+    professional: 'Up to 5 Pages',
+    premium: 'Up to 7 Pages',
+  },
+  {
+    feature: 'Mobile Responsive UI',
+    basic: 'Included',
+    starter: 'Included',
+    professional: 'Included',
+    premium: 'Priority Polish',
+  },
+  {
+    feature: 'WhatsApp & Call CTAs',
+    basic: 'Button Links',
+    starter: 'Form + Buttons',
+    professional: 'Structured Lead Flow',
+    premium: 'Multi-Channel Flow',
+  },
+  {
+    feature: 'Gallery / Menu / Portfolio',
+    basic: '—',
+    starter: 'Basic Grid',
+    professional: 'Filterable / Interactive',
+    premium: 'Animated Showcase',
+  },
+  {
+    feature: 'Basic On-Page SEO',
+    basic: 'Meta Title',
+    starter: 'Title + Description',
+    professional: 'Full Tags + Schema',
+    premium: 'Full Tags + Speed Check',
+  },
+  {
+    feature: 'Domain & Paid Hosting',
+    basic: 'Charged Separately',
+    starter: 'Charged Separately',
+    professional: 'Charged Separately',
+    premium: 'Charged Separately',
+  },
+];
+
 export interface AdditionalChargeItem {
   title: string;
   chargeStatus: string;
@@ -219,27 +305,27 @@ export interface AdditionalChargeItem {
 export const ADDITIONAL_CHARGES: AdditionalChargeItem[] = [
   {
     title: 'Domain Registration (.in / .com)',
-    chargeStatus: 'Charged Separately at Actual Cost',
+    chargeStatus: 'SEPARATE AT ACTUAL COST',
     detail:
-      'Registered directly in your business name. Annual domain renewal fees are paid separately to the registrar.',
+      'Registered directly in your business name. Annual domain purchase & renewal fees are paid separately.',
   },
   {
-    title: 'Paid Hosting & Cloud Servers',
-    chargeStatus: 'Charged Separately if Required',
+    title: 'Paid Hosting & Custom Email',
+    chargeStatus: 'SEPARATE IF REQUIRED',
     detail:
-      'Static deployment guidance is included; paid VPS, custom email hosting, or premium server plans are billed separately.',
+      'Static deployment guidance is included; paid VPS, custom email mailboxes, or paid cloud plans are separate.',
   },
   {
-    title: 'Extra Pages & Custom Integrations',
-    chargeStatus: 'Quoted Based on Scope',
+    title: 'Extra Pages & Custom Features',
+    chargeStatus: 'QUOTED BY SCOPE',
     detail:
-      'Additional pages beyond your chosen package, booking engines, payment gateways, or third-party APIs carry custom charges.',
+      'Pages beyond package limits, booking engines, payment gateways, or third-party integrations carry extra cost.',
   },
   {
     title: 'Post-Launch Content Updates',
-    chargeStatus: 'Optional Maintenance / Per-Update',
+    chargeStatus: 'OPTIONAL MAINTENANCE',
     detail:
-      'After launch handover, ongoing monthly updates, menu revisions, or seasonal banner changes are quoted transparently.',
+      'Ongoing monthly edits, menu price updates, or seasonal banners after launch are quoted transparently.',
   },
 ];
 
@@ -351,39 +437,39 @@ export interface FaqItem {
 export const FAQS: FaqItem[] = [
   {
     id: 'faq-pricing',
-    question: 'Are the package prices final, or are there extra charges?',
+    question: 'ARE PACKAGE PRICES FINAL OR ARE THERE EXTRA CHARGES?',
     answer:
-      'Package prices (starting at ₹999) cover the core website design and development deliverables listed in each tier. Final pricing depends on your exact page count and custom requirements. Domain registration, paid hosting, and third-party services are always charged separately and explained upfront.',
+      'Package prices (starting at ₹999) cover the core website design and build listed in each tier. Final pricing depends on your exact page count and custom scope. Domain registration, paid hosting, and third-party services are always charged separately and clarified upfront.',
   },
   {
     id: 'faq-domain-hosting',
-    question: 'Do you help with domain names and hosting setup?',
+    question: 'DO YOU HELP WITH DOMAIN & HOSTING SETUP?',
     answer:
-      'Yes. We guide you in purchasing a .in or .com domain directly under your own name and deploying your site smoothly (including fast static hosting options like Cloudflare Pages or paid hosting if required).',
+      'Yes. We guide you in registering a .in or .com domain in your own name and deploying your site cleanly on fast static hosting such as Cloudflare Pages, or paid hosting if your project requires it.',
   },
   {
     id: 'faq-timeline',
-    question: 'How long does it take to build and launch a website?',
+    question: 'HOW FAST WILL MY WEBSITE BE READY?',
     answer:
-      'Basic single-page websites are typically ready within 2 to 4 business days after receiving your business details and photos. Larger 5–7 section websites generally take 5 to 7 business days.',
+      'Single-page websites are typically ready within 2 to 4 business days after receiving your business content and photos. Larger 5–7 section builds take 5 to 7 business days.',
   },
   {
     id: 'faq-whatsapp',
-    question: 'How will customers contact my business from the website?',
+    question: 'HOW DO CUSTOMERS CONTACT ME FROM THE SITE?',
     answer:
-      'Every website includes direct click-to-WhatsApp buttons, clickable phone numbers, email links, and structured enquiry forms that send formatted customer leads straight to your WhatsApp.',
+      'Every build includes direct click-to-WhatsApp buttons, tap-to-call phone links, email actions, and structured enquiry forms that open a pre-filled lead message straight in WhatsApp.',
   },
   {
     id: 'faq-mobile',
-    question: 'Will my website work smoothly on mobile phones?',
+    question: 'WILL IT WORK CLEANLY ON MOBILE PHONES?',
     answer:
-      'Yes. Every VG WebStudio website is built mobile-first so it loads fast and looks clean across Android smartphones, iPhones, tablets, and desktop browsers.',
+      'Yes. Every VG WebStudio website is built mobile-first so it stays readable, sharp, and fast on Android phones, iPhones, tablets, and desktops.',
   },
   {
     id: 'faq-updates',
-    question: 'Can I request changes or extra pages after launch?',
+    question: 'CAN I ADD EXTRA PAGES OR UPDATES LATER?',
     answer:
-      'Yes. You can add new pages, update prices or menus, or request seasonal updates anytime. Post-launch updates and extra features are quoted transparently based on the work involved.',
+      'Yes. You can add new pages, update menus or pricing, or request seasonal layout edits anytime. Post-launch additions are quoted clearly before starting.',
   },
 ];
 

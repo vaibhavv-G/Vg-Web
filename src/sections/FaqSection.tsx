@@ -13,30 +13,36 @@ export const FaqSection: React.FC = () => {
   return (
     <section
       id="faq"
-      className="border-t border-white/10 bg-[#090909] py-20 sm:py-24"
+      className="border-t-4 border-[#1b1c15] bg-[#f5f4e8] py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="text-center">
-            <p className="text-sm font-semibold text-[#C69BFF]">FAQ</p>
-            <h2 className="text-balance mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              Frequently Asked Questions
-            </h2>
-            <p className="mt-4 text-base text-[#E9D5FF]/80">
-              Clear answers about pricing, separate domain and hosting charges, timelines, and
-              support.
-            </p>
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-[#1b1c15] pb-5">
+            <div>
+              <p className="font-mono-label text-xs font-bold tracking-wider text-[#0047ff] uppercase">
+                Got Questions? · Everything You Need To Know
+              </p>
+              <h2 className="font-display-anton text-balance mt-1 text-3xl text-[#1b1c15] uppercase sm:text-4xl">
+                Frequently Asked.
+              </h2>
+            </div>
+            <span className="border-2 border-[#1b1c15] bg-[#ccff00] px-3 py-1 font-mono-label text-[11px] font-bold text-[#1b1c15] uppercase shadow-[3px_3px_0_0_#1b1c15]">
+              {FAQS.length} Answers
+            </span>
           </div>
         </Reveal>
 
-        <div className="mt-12 divide-y divide-white/10 border-y border-white/10">
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
           {FAQS.map((faq) => {
             const isOpen = openId === faq.id;
             const panelId = `${faq.id}-panel`;
             const buttonId = `${faq.id}-button`;
 
             return (
-              <div key={faq.id}>
+              <div
+                key={faq.id}
+                className="border-2 border-[#1b1c15] bg-[#ffffff] shadow-[4px_4px_0_0_#1b1c15]"
+              >
                 <h3>
                   <button
                     id={buttonId}
@@ -44,13 +50,13 @@ export const FaqSection: React.FC = () => {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => toggleFaq(faq.id)}
-                    className="flex w-full items-center justify-between gap-4 py-5 text-left transition-colors hover:text-[#C69BFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C69BFF]"
+                    className="flex w-full items-center justify-between gap-3 p-4 text-left transition-colors hover:bg-[#efeee3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0047ff]"
                   >
-                    <span className="text-base font-semibold text-white sm:text-lg">
+                    <span className="font-mono-label text-xs font-bold tracking-wide text-[#1b1c15] uppercase sm:text-sm">
                       {faq.question}
                     </span>
                     <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-[#C69BFF] transition-transform duration-200 ${
+                      className={`h-4 w-4 shrink-0 text-[#0047ff] transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                       aria-hidden="true"
@@ -66,7 +72,7 @@ export const FaqSection: React.FC = () => {
                   className="accordion-content"
                 >
                   <div className="accordion-inner">
-                    <p className="pb-5 text-sm leading-relaxed text-[#E9D5FF]/80 sm:text-base">
+                    <p className="border-t-2 border-[#1b1c15]/15 px-4 py-3.5 text-sm leading-relaxed text-[#444933]">
                       {faq.answer}
                     </p>
                   </div>

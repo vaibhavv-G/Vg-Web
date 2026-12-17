@@ -4,7 +4,6 @@ import {
   Check,
   Copy,
   Mail,
-  MessageCircle,
   Phone,
   Send,
 } from 'lucide-react';
@@ -15,6 +14,7 @@ import {
   buildWhatsAppUrl,
 } from '../data/agencyData';
 import {Reveal} from '../components/Reveal';
+import {WhatsAppIcon} from '../components/WhatsAppIcon';
 
 interface ContactSectionProps {
   preselectedPackage?: string;
@@ -143,109 +143,99 @@ export const ContactSection: React.FC<ContactSectionProps> = ({preselectedPackag
   return (
     <section
       id="contact"
-      className="relative overflow-hidden border-t border-white/10 bg-gradient-to-br from-[#230B47] via-[#4C1D95] to-[#1A103D] py-16 sm:py-24"
+      className="bg-grid-pattern border-t-4 border-[#1b1c15] py-16 sm:py-20"
     >
-      <div
-        aria-hidden="true"
-        className="animate-gradient-drift pointer-events-none absolute -top-24 left-1/4 h-[480px] w-[620px] rounded-full bg-[#C69BFF]/30 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 right-1/4 h-[420px] w-[520px] rounded-full bg-[#315BFF]/25 blur-3xl"
-      />
-
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="overflow-hidden rounded-2xl border-2 border-white/90 bg-gradient-to-br from-[#8B2FE8] via-[#7E22CE] to-[#5B21B6] shadow-[0_0_55px_rgba(233,213,255,0.42)]">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/25 px-6 py-4 text-xs font-medium tracking-wider text-white/90 uppercase sm:px-10">
+          <div className="overflow-hidden border-4 border-[#1b1c15] bg-[#ffffff] shadow-[8px_8px_0_0_#000000]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b-4 border-[#1b1c15] bg-[#ccff00] px-6 py-3 font-mono-label text-xs font-bold tracking-wider text-[#1b1c15] uppercase sm:px-8">
               <span>VG WebStudio</span>
               <span className="hidden sm:inline">Enquiries &amp; Project Onboarding</span>
               <span>India</span>
             </div>
 
             <div className="grid lg:grid-cols-12">
-              <div className="border-b border-white/25 p-6 sm:p-10 lg:col-span-4 lg:border-r lg:border-b-0">
-                <p className="text-xs font-semibold tracking-wider text-[#E9D5FF] uppercase">
+              <div className="border-b-4 border-[#1b1c15] bg-[#f5f4e8] p-6 sm:p-8 lg:col-span-4 lg:border-r-4 lg:border-b-0">
+                <p className="font-mono-label text-xs font-bold tracking-wider text-[#0047ff] uppercase">
                   Direct Contact
                 </p>
 
-                <div className="mt-6 space-y-6 text-sm text-white">
+                <div className="mt-5 space-y-5 text-sm text-[#1b1c15]">
                   <div>
-                    <p className="text-xs text-[#E9D5FF]/80">WhatsApp &amp; Phone</p>
-                    <p className="mt-1 text-lg font-bold text-white tabular-nums">
+                    <p className="font-mono-label text-[11px] font-bold text-[#444933] uppercase">
+                      WhatsApp &amp; Phone
+                    </p>
+                    <p className="mt-1 text-lg font-extrabold text-[#1b1c15] tabular-nums">
                       {AGENCY_CONTACT.phoneDisplay}
                     </p>
                   </div>
 
                   <div>
-                    <p className="text-xs text-[#E9D5FF]/80">Official Email</p>
-                    <p className="mt-1 break-all font-semibold text-white">
+                    <p className="font-mono-label text-[11px] font-bold text-[#444933] uppercase">
+                      Official Email
+                    </p>
+                    <p className="mt-1 break-all font-bold text-[#1b1c15]">
                       {AGENCY_CONTACT.email}
                     </p>
                   </div>
 
                   <div>
-                    <p className="text-xs text-[#E9D5FF]/80">Working Focus</p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#E9D5FF]">
-                      Websites for local shops, restaurants, salons, gyms, coaching institutes,
-                      real estate, and startups across India.
+                    <p className="font-mono-label text-[11px] font-bold text-[#444933] uppercase">
+                      Target Businesses
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-[#444933]">
+                      Local shops, restaurants, cafes, salons, gyms, coaching institutes, clinics,
+                      real estate advisors, and startups across India.
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-8 space-y-3 border-t border-white/20 pt-6">
+                <div className="mt-7 space-y-3 border-t-2 border-[#1b1c15]/20 pt-5">
                   <a
                     href={directWhatsAppUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-white/80 bg-white/15 px-4 py-2.5 text-xs font-semibold text-white transition-all hover:bg-white hover:text-[#32105F]"
+                    className="neo-btn flex min-h-[44px] w-full items-center justify-center gap-2 border-2 border-[#1b1c15] bg-[#ccff00] px-4 py-2.5 font-mono-label text-xs font-bold text-[#1b1c15] uppercase shadow-[4px_4px_0_0_#1b1c15]"
                   >
-                    <MessageCircle className="h-4 w-4 text-[#25D366]" aria-hidden="true" />
+                    <WhatsAppIcon className="h-4 w-4 shrink-0" />
                     <span>Chat on WhatsApp</span>
                   </a>
 
                   <div className="grid grid-cols-2 gap-2.5">
                     <a
                       href={AGENCY_CONTACT.phoneHref}
-                      className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-white/40 bg-white/10 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/20"
+                      className="flex min-h-[40px] items-center justify-center gap-1.5 border-2 border-[#1b1c15] bg-[#ffffff] px-3 py-2 font-mono-label text-xs font-bold text-[#1b1c15] uppercase transition-colors hover:bg-[#efeee3]"
                     >
-                      <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                      <Phone className="h-3.5 w-3.5 text-[#d43f00]" aria-hidden="true" />
                       <span>Call Now</span>
                     </a>
 
                     <a
                       href={directEmailUrl}
-                      className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-white/40 bg-white/10 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/20"
+                      className="flex min-h-[40px] items-center justify-center gap-1.5 border-2 border-[#1b1c15] bg-[#ffffff] px-3 py-2 font-mono-label text-xs font-bold text-[#1b1c15] uppercase transition-colors hover:bg-[#efeee3]"
                     >
-                      <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Send Email</span>
+                      <Mail className="h-3.5 w-3.5 text-[#0047ff]" aria-hidden="true" />
+                      <span>Email</span>
                     </a>
                   </div>
                 </div>
               </div>
 
-              <div className="p-6 sm:p-10 lg:col-span-8 lg:p-12">
-                <h2 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-                  Get in touch
+              <div className="bg-[#ffffff] p-6 sm:p-8 lg:col-span-8 lg:p-10">
+                <h2 className="font-display-anton text-4xl text-[#1b1c15] uppercase sm:text-5xl">
+                  Get In Touch.
                 </h2>
+                <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#444933]">
+                  Share your business details and selected package below. Submitting generates a
+                  formatted WhatsApp enquiry message directly with VG WebStudio.
+                </p>
 
-                <div className="mt-4 grid gap-4 text-sm leading-relaxed text-[#E9D5FF] sm:grid-cols-2">
-                  <p>
-                    Ready to launch or upgrade your business website? Share your business details
-                    and preferred package below.
-                  </p>
-                  <p>
-                    Submitting opens a pre-filled WhatsApp message directly with VG WebStudio so
-                    we can reply promptly.
-                  </p>
-                </div>
-
-                <form onSubmit={handleSubmit} noValidate className="mt-10 space-y-7">
-                  <div className="grid grid-cols-1 gap-7 sm:grid-cols-2">
+                <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="block text-xs font-semibold tracking-wide text-white/95"
+                        className="block font-mono-label text-[11px] font-bold tracking-wider text-[#1b1c15] uppercase"
                       >
                         Name *
                       </label>
@@ -256,14 +246,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({preselectedPackag
                         autoComplete="name"
                         value={values.name}
                         onChange={(e) => handleChange('name', e.target.value)}
-                        placeholder="Enter your name"
+                        placeholder="Your full name"
                         aria-invalid={Boolean(errors.name)}
-                        className={`mt-1 block w-full border-b bg-transparent py-2.5 text-sm text-white placeholder-white/60 transition-colors focus:border-white focus:outline-none ${
-                          errors.name ? 'border-amber-200' : 'border-white/55'
+                        className={`mt-1.5 block w-full border-2 bg-[#fbfaee] px-3 py-2.5 text-sm text-[#1b1c15] placeholder-[#747a60] focus:border-[#0047ff] focus:bg-[#ffffff] focus:outline-none ${
+                          errors.name ? 'border-[#d43f00]' : 'border-[#1b1c15]'
                         }`}
                       />
                       {errors.name && (
-                        <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-amber-100">
+                        <p className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#d43f00]">
                           <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span>{errors.name}</span>
                         </p>
@@ -273,7 +263,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({preselectedPackag
                     <div>
                       <label
                         htmlFor="contact-business"
-                        className="block text-xs font-semibold tracking-wide text-white/95"
+                        className="block font-mono-label text-[11px] font-bold tracking-wider text-[#1b1c15] uppercase"
                       >
                         Business Name *
                       </label>
@@ -284,14 +274,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({preselectedPackag
                         autoComplete="organization"
                         value={values.businessName}
                         onChange={(e) => handleChange('businessName', e.target.value)}
-                        placeholder="Enter your business name"
+                        placeholder="Shop, cafe, salon, or brand"
                         aria-invalid={Boolean(errors.businessName)}
-                        className={`mt-1 block w-full border-b bg-transparent py-2.5 text-sm text-white placeholder-white/60 transition-colors focus:border-white focus:outline-none ${
-                          errors.businessName ? 'border-amber-200' : 'border-white/55'
+                        className={`mt-1.5 block w-full border-2 bg-[#fbfaee] px-3 py-2.5 text-sm text-[#1b1c15] placeholder-[#747a60] focus:border-[#0047ff] focus:bg-[#ffffff] focus:outline-none ${
+                          errors.businessName ? 'border-[#d43f00]' : 'border-[#1b1c15]'
                         }`}
                       />
                       {errors.businessName && (
-                        <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-amber-100">
+                        <p className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#d43f00]">
                           <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span>{errors.businessName}</span>
                         </p>
@@ -299,11 +289,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({preselectedPackag
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-7 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label
                         htmlFor="contact-phone"
-                        className="block text-xs font-semibold tracking-wide text-white/95"
+                        className="block font-mono-label text-[11px] font-bold tracking-wider text-[#1b1c15] uppercase"
                       >
                         Phone Number *
                       </label>
@@ -316,12 +306,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({preselectedPackag
                         onChange={(e) => handleChange('phoneNumber', e.target.value)}
                         placeholder="+91 98765 43210"
                         aria-invalid={Boolean(errors.phoneNumber)}
-                        className={`mt-1 block w-full border-b bg-transparent py-2.5 text-sm text-white placeholder-white/60 transition-colors focus:border-white focus:outline-none ${
-                          errors.phoneNumber ? 'border-amber-200' : 'border-white/55'
+                        className={`mt-1.5 block w-full border-2 bg-[#fbfaee] px-3 py-2.5 text-sm text-[#1b1c15] placeholder-[#747a60] focus:border-[#0047ff] focus:bg-[#ffffff] focus:outline-none ${
+                          errors.phoneNumber ? 'border-[#d43f00]' : 'border-[#1b1c15]'
                         }`}
                       />
                       {errors.phoneNumber && (
-                        <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-amber-100">
+                        <p className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#d43f00]">
                           <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span>{errors.phoneNumber}</span>
                         </p>
@@ -331,7 +321,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({preselectedPackag
                     <div>
                       <label
                         htmlFor="contact-package"
-                        className="block text-xs font-semibold tracking-wide text-white/95"
+                        className="block font-mono-label text-[11px] font-bold tracking-wider text-[#1b1c15] uppercase"
                       >
                         Required Package *
                       </label>
@@ -341,18 +331,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({preselectedPackag
                         value={values.requiredPackage}
                         onChange={(e) => handleChange('requiredPackage', e.target.value)}
                         aria-invalid={Boolean(errors.requiredPackage)}
-                        className={`mt-1 block w-full border-b bg-transparent py-2.5 text-sm text-white transition-colors focus:border-white focus:outline-none ${
-                          errors.requiredPackage ? 'border-amber-200' : 'border-white/55'
+                        className={`mt-1.5 block w-full border-2 bg-[#fbfaee] px-3 py-2.5 text-sm font-medium text-[#1b1c15] focus:border-[#0047ff] focus:bg-[#ffffff] focus:outline-none ${
+                          errors.requiredPackage ? 'border-[#d43f00]' : 'border-[#1b1c15]'
                         }`}
                       >
                         {PACKAGE_OPTIONS.map((pkg) => (
-                          <option key={pkg} value={pkg} className="bg-[#32105F] text-white">
+                          <option key={pkg} value={pkg}>
                             {pkg}
                           </option>
                         ))}
                       </select>
                       {errors.requiredPackage && (
-                        <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-amber-100">
+                        <p className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#d43f00]">
                           <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span>{errors.requiredPackage}</span>
                         </p>
@@ -363,7 +353,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({preselectedPackag
                   <div>
                     <label
                       htmlFor="contact-message"
-                      className="block text-xs font-semibold tracking-wide text-white/95"
+                      className="block font-mono-label text-[11px] font-bold tracking-wider text-[#1b1c15] uppercase"
                     >
                       Message *
                     </label>
@@ -375,12 +365,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({preselectedPackag
                       onChange={(e) => handleChange('message', e.target.value)}
                       placeholder="Describe your business, pages needed, or any questions..."
                       aria-invalid={Boolean(errors.message)}
-                      className={`mt-1 block w-full resize-y border-b bg-transparent py-2.5 text-sm text-white placeholder-white/60 transition-colors focus:border-white focus:outline-none ${
-                        errors.message ? 'border-amber-200' : 'border-white/55'
+                      className={`mt-1.5 block w-full resize-y border-2 bg-[#fbfaee] px-3 py-2.5 text-sm text-[#1b1c15] placeholder-[#747a60] focus:border-[#0047ff] focus:bg-[#ffffff] focus:outline-none ${
+                        errors.message ? 'border-[#d43f00]' : 'border-[#1b1c15]'
                       }`}
                     />
                     {errors.message && (
-                      <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-amber-100">
+                      <p className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#d43f00]">
                         <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         <span>{errors.message}</span>
                       </p>
@@ -390,7 +380,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({preselectedPackag
                   <div className="flex flex-wrap items-center gap-4 pt-2">
                     <button
                       type="submit"
-                      className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border-2 border-white bg-white px-7 py-2.5 text-xs font-bold tracking-wider text-[#32105F] uppercase shadow-[0_0_24px_rgba(255,255,255,0.35)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#E9D5FF] active:scale-[0.98]"
+                      className="neo-btn inline-flex min-h-[46px] items-center justify-center gap-2 border-2 border-[#1b1c15] bg-[#ccff00] px-7 py-2.5 font-mono-label text-xs font-bold tracking-wider text-[#1b1c15] uppercase shadow-[5px_5px_0_0_#1b1c15]"
                     >
                       <Send className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Submit Enquiry</span>
@@ -400,9 +390,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({preselectedPackag
                       href={directWhatsAppUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-white/75 bg-white/10 px-6 py-2.5 text-xs font-semibold tracking-wider text-white uppercase transition-all hover:bg-white/20"
+                      className="neo-btn inline-flex min-h-[46px] items-center justify-center gap-2 border-2 border-[#1b1c15] bg-[#0047ff] px-6 py-2.5 font-mono-label text-xs font-bold tracking-wider text-white uppercase shadow-[5px_5px_0_0_#1b1c15]"
                     >
-                      <MessageCircle className="h-4 w-4 text-[#25D366]" aria-hidden="true" />
+                      <WhatsAppIcon className="h-4 w-4 shrink-0" />
                       <span>WhatsApp Enquiry</span>
                     </a>
                   </div>
@@ -412,10 +402,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({preselectedPackag
                   <div
                     role="status"
                     aria-live="polite"
-                    className="mt-8 rounded-xl border border-white/50 bg-[#190833]/85 p-5"
+                    className="mt-7 border-2 border-[#1b1c15] bg-[#f5f4e8] p-5 shadow-[4px_4px_0_0_#1b1c15]"
                   >
-                    <p className="text-sm font-bold text-white">WhatsApp Enquiry Ready</p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#E9D5FF]">
+                    <p className="font-mono-label text-xs font-bold text-[#1b1c15] uppercase">
+                      WhatsApp Enquiry Ready
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-[#444933]">
                       Your details have been formatted for WhatsApp. Click below if WhatsApp did
                       not open automatically, or send via email.
                     </p>
@@ -425,15 +417,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({preselectedPackag
                         href={preparedEnquiry.whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#8B2FE8] to-[#315BFF] px-4 py-2 text-xs font-semibold text-white"
+                        className="inline-flex min-h-[38px] items-center gap-2 border-2 border-[#1b1c15] bg-[#ccff00] px-4 py-2 font-mono-label text-xs font-bold text-[#1b1c15] uppercase"
                       >
-                        <MessageCircle className="h-3.5 w-3.5 text-[#25D366]" aria-hidden="true" />
+                        <WhatsAppIcon className="h-4 w-4 shrink-0" />
                         <span>Open WhatsApp</span>
                       </a>
 
                       <a
                         href={preparedEnquiry.emailUrl}
-                        className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-white/35 bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-white/20"
+                        className="inline-flex min-h-[38px] items-center gap-2 border-2 border-[#1b1c15] bg-[#ffffff] px-4 py-2 font-mono-label text-xs font-bold text-[#1b1c15] uppercase hover:bg-[#efeee3]"
                       >
                         <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Send via Email</span>
@@ -442,11 +434,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({preselectedPackag
                       <button
                         type="button"
                         onClick={handleCopy}
-                        className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-white/35 bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-white/20"
+                        className="inline-flex min-h-[38px] items-center gap-2 border-2 border-[#1b1c15] bg-[#ffffff] px-4 py-2 font-mono-label text-xs font-bold text-[#1b1c15] uppercase hover:bg-[#efeee3]"
                       >
                         {copied ? (
                           <>
-                            <Check className="h-3.5 w-3.5 text-[#C69BFF]" aria-hidden="true" />
+                            <Check className="h-3.5 w-3.5 text-[#0047ff]" aria-hidden="true" />
                             <span>Copied</span>
                           </>
                         ) : (
