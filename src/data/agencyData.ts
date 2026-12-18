@@ -333,19 +333,13 @@ export type PortfolioCategory =
   | 'All'
   | 'Restaurant'
   | 'Salon'
-  | 'Real Estate'
-  | 'Fitness'
-  | 'Education'
-  | 'Local Business';
+  | 'Fitness';
 
 export const PORTFOLIO_CATEGORIES: PortfolioCategory[] = [
   'All',
   'Restaurant',
   'Salon',
-  'Real Estate',
   'Fitness',
-  'Education',
-  'Local Business',
 ];
 
 export interface PortfolioDemo {
@@ -383,17 +377,6 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     highlights: ['Service Rate Card', 'Stylist Showcase', 'WhatsApp Appointment Slot'],
   },
   {
-    id: 'horizon-residences',
-    title: 'Crestview Residences',
-    category: 'Real Estate',
-    domain: 'crestviewhomes.demo',
-    image: AGENCY_IMAGES.demoRealestate,
-    imageAlt: 'Contemporary urban Indian residential property project demo preview',
-    summary:
-      'Architectural project overview, floor-plan highlights, and instant site-visit booking form.',
-    highlights: ['Project Amenities Grid', 'Location Map Highlights', 'Site Visit Lead Form'],
-  },
-  {
     id: 'pulse-athletics',
     title: 'Pulse Strength & Conditioning',
     category: 'Fitness',
@@ -403,28 +386,6 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     summary:
       'Membership tier breakdown, batch timings schedule, and free trial pass WhatsApp CTA.',
     highlights: ['Membership Plans', 'Batch Timetable', 'Trial Pass Enquiry'],
-  },
-  {
-    id: 'apex-academy',
-    title: 'Apex Scholar Academy',
-    category: 'Education',
-    domain: 'apexacademy.demo',
-    image: AGENCY_IMAGES.demoCoaching,
-    imageAlt: 'Modern Indian coaching institute classroom website demo preview',
-    summary:
-      'Course catalog, faculty overview, batch schedules, and student counselling registration.',
-    highlights: ['Course Directory', 'Faculty Profiles', 'Counselling Request Form'],
-  },
-  {
-    id: 'hearth-bakery',
-    title: 'Hearth & Bean Artisan Bakery',
-    category: 'Local Business',
-    domain: 'hearthandbean.demo',
-    image: AGENCY_IMAGES.demoLocalBusiness,
-    imageAlt: 'Modern Indian artisan bakery and specialty cafe counter demo preview',
-    summary:
-      'Daily bake menu, custom celebration cake orders, and store directions for walk-in customers.',
-    highlights: ['Daily Bake Showcase', 'Custom Order WhatsApp', 'Google Maps Storefront'],
   },
 ];
 
